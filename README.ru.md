@@ -2,7 +2,9 @@
 
 [English version](README.md)
 
-Компактная программа в системном трее Windows включает и постоянно отключает Защитник Windows (Microsoft Defender Antivirus). Исходники написаны на чистом Win32 C17 без CRT и сторонних библиотек (исполняемый файл около 45 КБ, память в трее около 116 КБ, пять системных DLL).
+Компактная программа в системном трее Windows включает и постоянно отключает Защитник Windows (Microsoft Defender Antivirus). Исходники написаны на чистом Win32 C17 без CRT и сторонних библиотек (исполняемый файл около 50 КБ, память в трее около 116 КБ, пять системных DLL).
+
+![Меню Defender Tray](docs/screenshot-ru.png)
 
 Требования: Windows 10 или Windows 11 (x64); для сборки нужны Visual Studio Build Tools (MSVC) и [`just`](https://github.com/casey/just).
 

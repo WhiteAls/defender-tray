@@ -2,7 +2,9 @@
 
 [Русская версия](README.ru.md)
 
-Ultra-minimal Windows system tray utility to enable or persistently disable Microsoft Defender Antivirus. Written in pure Win32 C17 with no CRT and no third-party libraries (~45 KB binary, ~116 KB private working set, 5 core OS DLL imports).
+Ultra-minimal Windows system tray utility to enable or persistently disable Microsoft Defender Antivirus. Written in pure Win32 C17 with no CRT and no third-party libraries (~50 KB binary, ~116 KB private working set, 5 core OS DLL imports).
+
+![Defender Tray menu](docs/screenshot-en.png)
 
 Requirements: Windows 10 or Windows 11 (x64). Building requires Visual Studio Build Tools (MSVC) and [`just`](https://github.com/casey/just).
 
