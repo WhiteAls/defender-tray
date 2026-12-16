@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Defender Tray Busy</title>
+  <path fill="#1E3A8A" d="M128 3L5 41v82c0 68 50 112 123 130 73-18 123-62 123-130V41L128 3z"/>
+  <path fill="#2563EB" d="M128 17L19 51v72c0 60 44 98 109 114 65-16 109-54 109-114V51L128 17z"/>
+  <circle fill="#FFFFFF" cx="76" cy="122" r="20"/>
+  <circle fill="#FFFFFF" cx="128" cy="122" r="20"/>
+  <circle fill="#FFFFFF" cx="180" cy="122" r="20"/>
+</svg>

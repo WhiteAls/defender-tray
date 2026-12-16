@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Defender Tray Tamper Protected</title>
+  <path fill="#78350F" d="M128 3L5 41v82c0 68 50 112 123 130 73-18 123-62 123-130V41L128 3z"/>
+  <path fill="#D97706" d="M128 17L19 51v72c0 60 44 98 109 114 65-16 109-54 109-114V51L128 17z"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M85 115V92c0-24 19-43 43-43s43 19 43 43v23h13v85H72v-85h13zm22 0h42V92c0-12-9-21-21-21s-21 9-21 21v23z"/>
+</svg>

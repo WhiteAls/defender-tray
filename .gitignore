@@ -1,0 +1,9 @@
+build/
+dist/
+*.obj
+*.res
+*.exe
+*.pdb
+*.nativecodeanalysis.xml
+.ruff_cache/
+__pycache__/
