@@ -14,7 +14,7 @@ Requirements: Windows 10 or Windows 11 (x64). Building requires Visual Studio Bu
    just build
    ```
 
-   Other commands: `just check`, `just run`, `just i18n`, `just icons`.
+   Run `just --list` to see all available commands.
 
 2. Launch `build\defender-tray.exe`. A silent startup notification shows the current state and controls.
 

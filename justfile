@@ -9,6 +9,37 @@ default_version := `if ($env:APP_VERSION) { $env:APP_VERSION.Trim().TrimStart("v
 default:
     @just --list
 
+# Verify local toolchain (MSVC, clang-format, Python) and ensure ruff is installed
+setup:
+    $ErrorActionPreference = "Stop"; \
+    $vsw = "{{vswhere}}"; \
+    if (-not (Test-Path $vsw)) { \
+        throw "vswhere.exe not found; install Visual Studio Build Tools" \
+    }; \
+    $vs = & $vsw -latest -products * -requires {{vs_req}} -property installationPath; \
+    if (-not $vs) { throw "MSVC C/C++ x64 Build Tools component not found" }; \
+    Write-Output "MSVC: $vs"; \
+    $cf = (Get-Command clang-format -ErrorAction SilentlyContinue).Source; \
+    if (-not $cf) { \
+        $cf = & $vsw -latest -products * \
+            -find "VC\Tools\Llvm\x64\bin\clang-format.exe" | \
+            Select-Object -First 1 \
+    }; \
+    if (-not $cf) { throw "clang-format.exe not found (install VS LLVM component)" }; \
+    Write-Output "clang-format: $(& $cf --version)"; \
+    $py = python --version 2>&1; \
+    if ($LASTEXITCODE -ne 0) { throw "Python 3.11+ not found on PATH" }; \
+    Write-Output "Python: $py"; \
+    python -c "import importlib.util as u; exit(not u.find_spec('ruff'))"; \
+    if ($LASTEXITCODE -ne 0) { \
+        $ErrorActionPreference = "Continue"; \
+        python -m pip install --quiet ruff 2>$null; \
+        if ($LASTEXITCODE -ne 0) { python -m pip install --user --quiet ruff }; \
+        $ErrorActionPreference = "Stop"; \
+        if ($LASTEXITCODE -ne 0) { throw "Failed to install ruff via pip" } \
+    }; \
+    Write-Output "ruff: $(python -m ruff --version)"
+
 # Regenerate src/i18n_gen.h from locales/*.json
 i18n:
     python scripts/gen_i18n.py
@@ -23,8 +54,8 @@ icons:
 
 # Check Python formatting and lint rules with ruff
 lint-py:
-    ruff check scripts tests
-    ruff format --check scripts tests
+    python -m ruff check scripts tests
+    python -m ruff format --check scripts tests
 
 _clang-format *args:
     $ErrorActionPreference = "Stop"; \

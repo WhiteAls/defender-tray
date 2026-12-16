@@ -18,8 +18,8 @@ jobs:
           fetch-depth: 0
       - uses: extractions/setup-just@v4
 
-      - name: Install ruff
-        run: python -m pip install --quiet ruff
+      - name: Verify toolchain and install ruff
+        run: just setup
 
       - name: Run lint, format, tests, build, and smoke checks
         run: |
